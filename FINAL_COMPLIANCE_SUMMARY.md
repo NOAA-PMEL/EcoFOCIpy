@@ -73,7 +73,7 @@ PYLINT COMPLIANCE (Code Quality)
 ────────────────────────────────
 ✅ src/EcoFOCIpy/qc/ctd_qc.py: 10.00/10 (EXCELLENT)
 ✅ src/EcoFOCIpy/__init__.py: 10.00/10 (EXCELLENT)
-✅ tests/test_qc.py: 10.00/10 (EXCELLENT)
+✅ tests/qc/test_ctd_qc.py: 10.00/10 (EXCELLENT)
 ✅ src/EcoFOCIpy/io/mtr_parser.py: 10.00/10 (EXCELLENT - post-fix)
 ✅ Critical Issues: 0 (ZERO)
 ✅ Fatal Issues: 0 (ZERO)
@@ -159,15 +159,15 @@ CHECK CODE QUALITY (FULL)
   pylint src/EcoFOCIpy/
 
 RUN TESTS
-  python tests/test_qc.py
+  python -m pytest tests/qc/test_ctd_qc.py
 
 RUN TESTS VERBOSE
-  python tests/test_qc.py -v
+  python -m pytest tests/qc/test_ctd_qc.py -v
 
 COMPREHENSIVE CHECK (All three)
   isort --check-only src/ && \\
   pylint --disable=C,R,W --enable=E,F src/ && \\
-  python tests/test_qc.py
+  python -m pytest tests/qc/test_ctd_qc.py
 
 
 ═══════════════════════════════════════════════════════════════════════════════
@@ -205,7 +205,7 @@ FILES VERIFIED (No changes needed)
 ───────────────────────────────────
 ✅ src/EcoFOCIpy/qc/ctd_qc.py (already compliant)
 ✅ src/EcoFOCIpy/__init__.py (already compliant)
-✅ tests/test_qc.py (already compliant)
+✅ tests/qc/test_ctd_qc.py (already compliant)
 ✅ 80+ additional files (checked, no issues)
 
 

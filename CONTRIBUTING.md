@@ -149,7 +149,7 @@ def function_name(param1: str, param2: int) -> bool:
 pytest tests/ -v
 
 # Run specific test file
-pytest tests/test_qc.py -v
+pytest tests/qc/test_ctd_qc.py -v
 
 # Generate coverage report
 pytest --cov=EcoFOCIpy --cov-report=html tests/

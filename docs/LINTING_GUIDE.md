@@ -191,7 +191,7 @@ pylint --disable=C,R,W --enable=E,F src/EcoFOCIpy/
 python -m pytest tests/
 
 # 5. Run specific test file
-python tests/test_qc.py
+python -m pytest tests/qc/test_ctd_qc.py
 ```
 
 ### Pre-commit Configuration
@@ -226,7 +226,7 @@ repos:
 Core modules:
 - ✅ `src/EcoFOCIpy/qc/ctd_qc.py` (10.00/10)
 - ✅ `src/EcoFOCIpy/__init__.py` (10.00/10)
-- ✅ `tests/test_qc.py` (10.00/10)
+- ✅ `tests/qc/test_ctd_qc.py` (10.00/10)
 - ✅ `src/EcoFOCIpy/io/mtr_parser.py` (isort fixed)
 
 ### Recent Fixes
@@ -301,7 +301,7 @@ pylint --disable=C,R,W --enable=E,F src/
 pylint src/ > quality_report.txt
 
 # Test before push
-python tests/test_qc.py && isort --check-only src/
+python -m pytest tests/qc/test_ctd_qc.py && isort --check-only src/
 ```
 
 ## Troubleshooting

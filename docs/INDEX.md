@@ -44,18 +44,15 @@ from EcoFOCIpy.instruments import SBE16
 ctd = SBE16(config_file='your_config.yaml')
 data = ctd.load_data('your_data.cnv')
 
-# 2. Apply quality control
-from EcoFOCIpy.qc.ctd_qc import apply_all_checks
+# 2. Apply QC to the loaded DataFrame
+from EcoFOCIpy.qc.ctd_qc import run_ctd_qc
 
-flags = apply_all_checks(data)
+qc_data = run_ctd_qc(data)
 
-# 3. Export results
-ctd.to_netcdf('output.nc', data=data)
-
-# 4. Create visualization
+# 3. Create visualization
 from EcoFOCIpy.plots import sbe_ctd_plots
 
-fig, axes = sbe_ctd_plots.profile_plots(data)
+fig, axes = sbe_ctd_plots.profile_plots(qc_data)
 ```
 
 ## Documentation Files
@@ -128,10 +125,9 @@ salinity = practical_salinity(temperature, conductivity, pressure)
 
 **Quick Start:**
 ```python
-from EcoFOCIpy.qc.ctd_qc import apply_all_checks
+from EcoFOCIpy.qc.ctd_qc import process_ctd_file
 
-flags = apply_all_checks(data, ranges={'temp': (-2, 30)})
-good_data = data[flags.min(axis=1) <= 2]
+result = process_ctd_file("cast.nc")
 ```
 
 **See Also:**
@@ -225,23 +221,16 @@ ctd.to_netcdf('output.nc', data=calibrated_data)
 ### Workflow 2: Apply Quality Control
 
 ```python
-from EcoFOCIpy.qc.ctd_qc import apply_all_checks
+from EcoFOCIpy.qc.ctd_qc import run_ctd_qc
 import pandas as pd
 
 # Load data
-data = pd.read_csv('data.csv', index_col='time', parse_dates=True)
+data = pd.read_csv('cast.csv')
 
 # Apply QC procedures
-flags = apply_all_checks(
-    data,
-    ranges={'temperature': (-2, 30), 'salinity': (0, 40)},
-    spike_threshold=3.0,
-    rate_threshold=5.0
-)
+qc_data = run_ctd_qc(data)
 
-# Filter and keep good data
-good_data = data[flags.min(axis=1) <= 2]
-good_data.to_csv('qc_data.csv')
+qc_data.to_csv('qc_data.csv', index=False)
 ```
 
 **See Also:**
@@ -334,10 +323,10 @@ def process_data(
 pytest
 
 # Run specific test file
-pytest tests/test_qc.py
+pytest tests/qc/test_ctd_qc.py
 
 # Run specific test
-pytest tests/test_qc.py::TestRangeCheck::test_all_good_data
+pytest tests/qc/test_ctd_qc.py::test_run_ctd_qc_returns_flagged_copy
 
 # Run with coverage
 pytest --cov=EcoFOCIpy --cov-report=html
@@ -435,10 +424,8 @@ import xarray as xr
 
 # Quality control
 from EcoFOCIpy.qc.ctd_qc import (
-    gross_range_test,
-    spike_test,
-    rate_of_change_test,
-    apply_all_checks
+    process_ctd_file,
+    run_ctd_qc,
 )
 
 # Plotting
