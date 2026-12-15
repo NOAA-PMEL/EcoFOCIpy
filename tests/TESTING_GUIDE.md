@@ -12,7 +12,7 @@ for the EcoFOCIpy package.
 
 ### Running Specific Test File
 
-    python -m pytest tests/test_qc.py -v
+    python -m pytest tests/qc/test_ctd_qc.py -v
 
 ### Running with Coverage
 
@@ -21,7 +21,7 @@ for the EcoFOCIpy package.
 
 ### Running Specific Test
 
-    python -m pytest tests/test_qc.py::TestRangeCheck::test_all_good_data -v
+    python -m pytest tests/qc/test_ctd_qc.py::test_run_ctd_qc_returns_flagged_copy -v
 
 ## Test Structure
 
@@ -97,22 +97,9 @@ self.assertTrue(value == 5)  # Too vague
 
 ## Current Test Coverage
 
-### Quality Control (QC) Module (`test_qc.py`)
-
-Tests for:
-- Range checking (min/max validation)
-- Spike detection (statistical outliers)
-- Rate of change validation
-- Comprehensive QC suite
-
-Coverage:
-- Good data detection
-- Out-of-range flagging
-- NaN/missing value handling
-- Pandas Series support
-- Custom QC flag values
-- Multiple detection methods
-- Integration with realistic data
+The CTD cast QC tests in `tests/qc/test_ctd_qc.py` cover individual checks,
+flag preservation, dual-channel comparisons, sigma-t density inversion handling,
+CSV/NetCDF file processing, and the package-level API.
 
 ## Running Tests from Command Line
 
@@ -128,9 +115,9 @@ Coverage:
 
     pytest -v
 
-### Run Specific Test Class
+### Run a Specific Test
 
-    pytest tests/test_qc.py::TestRangeCheck -v
+    pytest tests/qc/test_ctd_qc.py::test_run_ctd_qc_returns_flagged_copy -v
 
 ### Generate Coverage Report
 
@@ -169,11 +156,11 @@ def test_performance():
 
 ### Run With Detailed Output
 
-    pytest -vv --tb=long tests/test_qc.py
+    pytest -vv --tb=long tests/qc/test_ctd_qc.py
 
 ### Drop into Debugger on Failure
 
-    pytest --pdb tests/test_qc.py
+    pytest --pdb tests/qc/test_ctd_qc.py
 
 ### Print Debug Info
 

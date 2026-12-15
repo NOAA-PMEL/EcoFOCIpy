@@ -138,39 +138,15 @@ distance_m = haversine(57.0, 179.5, 57.1, 179.6)
 
 ## qc Module - Quick Reference
 
-### Range Check (Gross Error)
+### CTD Cast QC
 ```python
-from EcoFOCIpy.qc.ctd_qc import gross_range_test
+from EcoFOCIpy.qc.ctd_qc import process_ctd_file, run_ctd_qc
 
-flags = gross_range_test(temperature, config={'min': -2, 'max': 30})
-```
+# Read CSV or NetCDF, run QC, and write <input>_qcd.csv.
+result = process_ctd_file("cast.nc")
 
-### Spike Test
-```python
-from EcoFOCIpy.qc.ctd_qc import spike_test
-
-flags = spike_test(temperature, config={'window': 5, 'threshold': 2.0})
-```
-
-### Stuck Value Test
-```python
-from EcoFOCIpy.qc.ctd_qc import stuck_value_test
-
-flags = stuck_value_test(temperature, config={'consecutive_limit': 10})
-```
-
-### Rate of Change Test
-```python
-from EcoFOCIpy.qc.ctd_qc import rate_of_change_test
-
-flags = rate_of_change_test(temperature, config={'threshold': 5.0})
-```
-
-### Apply All QC Checks
-```python
-from EcoFOCIpy.qc.ctd_qc import apply_all_checks
-
-flags = apply_all_checks(data, ranges, spike_threshold=3.0, rate_threshold=5.0)
+# Apply the default configuration directly to a DataFrame.
+result = run_ctd_qc(cast_dataframe)
 ```
 
 ## plots Module - Quick Reference
@@ -224,12 +200,9 @@ ctd.to_netcdf('output.nc', data=cal)
 
 ### Workflow 2: Apply Quality Control
 ```python
-from EcoFOCIpy.qc.ctd_qc import apply_all_checks
-import pandas as pd
+from EcoFOCIpy.qc.ctd_qc import process_ctd_file
 
-data = pd.read_csv('data.csv')
-flags = apply_all_checks(data, ranges={'temp': (-2, 30), 'sal': (0, 40)})
-good = data[flags.min(axis=1) <= 2]
+qc_data = process_ctd_file('cast.nc')
 ```
 
 ### Workflow 3: Filter Time Series

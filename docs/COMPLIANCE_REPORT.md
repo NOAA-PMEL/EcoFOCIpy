@@ -45,7 +45,7 @@ Key Settings:
 ### Checked Files Quality Scores:
 - ✅ src/EcoFOCIpy/qc/ctd_qc.py: 10.00/10 (EXCELLENT)
 - ✅ src/EcoFOCIpy/__init__.py: 10.00/10 (EXCELLENT)
-- ✅ tests/test_qc.py: 10.00/10 (EXCELLENT)
+- ✅ tests/qc/test_ctd_qc.py: 10.00/10 (EXCELLENT)
 - ✅ src/EcoFOCIpy/io/mtr_parser.py: 10.00/10 (EXCELLENT)
 
 ## Standards Implemented
@@ -151,7 +151,7 @@ pylint --disable=C,R,W --enable=E,F src/EcoFOCIpy/
 cd /Users/bell/Programs/EcoFOCIpy
 isort --check-only src/EcoFOCIpy/
 pylint --disable=C,R,W --enable=E,F src/EcoFOCIpy/
-python tests/test_qc.py
+python -m pytest tests/qc/test_ctd_qc.py
 ```
 
 ### Auto-Fix Imports
@@ -203,7 +203,7 @@ Located: `/Users/bell/Programs/EcoFOCIpy/docs/LINTING_GUIDE.md`
 
 4. **Run tests**:
    ```bash
-   python tests/test_qc.py
+   python -m pytest tests/qc/test_ctd_qc.py
    ```
 
 ### Git Pre-commit Hooks (Optional)

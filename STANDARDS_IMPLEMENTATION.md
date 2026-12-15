@@ -34,7 +34,7 @@ Status: ✅ COMPLETE AND VERIFIED
 **Critical Files Scored**:
 - src/EcoFOCIpy/qc/ctd_qc.py: 10.00/10 ✅ EXCELLENT
 - src/EcoFOCIpy/__init__.py: 10.00/10 ✅ EXCELLENT
-- tests/test_qc.py: 10.00/10 ✅ EXCELLENT
+- tests/qc/test_ctd_qc.py: 10.00/10 ✅ EXCELLENT
 - src/EcoFOCIpy/io/mtr_parser.py: 10.00/10 ✅ EXCELLENT (post-fix)
 
 **Test Suite**:
@@ -161,10 +161,10 @@ pylint src/EcoFOCIpy/qc/ctd_qc.py
 ### Run Tests
 ```bash
 # QC tests
-python tests/test_qc.py
+python -m pytest tests/qc/test_ctd_qc.py
 
 # With verbose output
-python tests/test_qc.py -v
+python -m pytest tests/qc/test_ctd_qc.py -v
 ```
 
 ## Integration with Development
@@ -173,7 +173,7 @@ python tests/test_qc.py -v
 1. Format imports: `isort src/`
 2. Check imports: `isort --check-only src/`
 3. Check quality: `pylint --disable=C,R,W src/`
-4. Run tests: `python tests/test_qc.py`
+4. Run tests: `python -m pytest tests/qc/test_ctd_qc.py`
 
 ### Automated Checks (Optional)
 Can add pre-commit hooks to `.git/hooks/pre-commit`:
@@ -181,7 +181,7 @@ Can add pre-commit hooks to `.git/hooks/pre-commit`:
 #!/bin/bash
 isort --check-only src/ || exit 1
 pylint --disable=C,R,W --enable=E,F src/ || exit 1
-python tests/test_qc.py || exit 1
+python -m pytest tests/qc/test_ctd_qc.py || exit 1
 ```
 
 ## Metrics Summary
@@ -253,7 +253,7 @@ python tests/test_qc.py || exit 1
 ### Verified Files (No changes needed)
 - `src/EcoFOCIpy/qc/ctd_qc.py` - Already compliant
 - `src/EcoFOCIpy/__init__.py` - Already compliant
-- `tests/test_qc.py` - Already compliant
+- `tests/qc/test_ctd_qc.py` - Already compliant
 
 ## Verification Checklist
 

@@ -218,32 +218,16 @@ distance_m = haversine.haversine(
 
 ## qc Module
 
-### Quality Control Functions
+### CTD Cast Quality Control
 
 ```python
-from EcoFOCIpy.qc.ctd_qc import (
-    gross_range_test,
-    spike_test,
-    stuck_value_test
-)
+from EcoFOCIpy.qc.ctd_qc import process_ctd_file, run_ctd_qc
 
-# Range check
-flags = gross_range_test(
-    data=temperature,
-    config={'min': -2, 'max': 30}
-)
+# Process a CSV or NetCDF CTD cast and write a QC'd CSV beside it.
+result = process_ctd_file("cast.nc")
 
-# Spike detection
-flags = spike_test(
-    data=temperature,
-    config={'window': 5, 'threshold': 2.0}
-)
-
-# Stuck value detection
-flags = stuck_value_test(
-    data=temperature,
-    config={'consecutive_limit': 10}
-)
+# Or apply the default QC configuration to a DataFrame.
+result = run_ctd_qc(cast_dataframe)
 ```
 
 ## plots Module
@@ -427,21 +411,9 @@ ctd.to_netcdf('output.nc', data=calibrated)
 ### Apply Quality Control
 
 ```python
-from EcoFOCIpy.qc import ctd_qc
-import pandas as pd
+from EcoFOCIpy.qc.ctd_qc import process_ctd_file
 
-# Load data
-data = pd.read_csv('data.csv', index_col='time', parse_dates=True)
-
-# Apply QC
-flags = ctd_qc.apply_all_checks(
-    data,
-    ranges={'temperature': (-2, 30), 'salinity': (0, 40)},
-    spike_threshold=3.0
-)
-
-# Filter good data
-good_data = data[flags.min(axis=1) <= 2]
+qc_data = process_ctd_file('cast.nc')
 ```
 
 ---
